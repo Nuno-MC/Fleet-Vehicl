@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="fa9bed1a836f32100f31c670ceaad3a4" label="Maintenance Record" max_length="40" name="x_1837815_fleet_ve_maintenance" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Warranty Expiry Date" max_length="40" name="warranty_expiry" type="glide_date"/>
+        <element attributes="encode_utf8=false" label="Vehicle" mandatory="true" max_length="32" name="vehicle" reference="x_1837815_fleet_ve_vehicle" type="reference"/>
+        <element label="Maintenance Cost" mandatory="true" max_length="20" name="cost" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Service Provider" max_length="100" name="service_provider" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Additional Notes" max_length="2000" name="notes" type="string"/>
+        <element choice="3" default="completed" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+                <element inactive_on_update="false" label="Completed" sequence="2" value="completed"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="3" value="cancelled"/>
+                <element inactive_on_update="false" label="Scheduled" sequence="0" value="scheduled"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Maintenance Date" mandatory="true" max_length="40" name="maintenance_date" type="glide_date"/>
+        <element choice="1" display="true" label="Maintenance Type" mandatory="true" max_length="40" name="maintenance_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Inspection" sequence="3" value="inspection"/>
+                <element inactive_on_update="false" label="Oil Change" sequence="0" value="oil_change"/>
+                <element inactive_on_update="false" label="General Repair" sequence="4" value="general_repair"/>
+                <element inactive_on_update="false" label="Tire Replacement" sequence="1" value="tire_replacement"/>
+                <element inactive_on_update="false" label="Scheduled Service" sequence="5" value="scheduled_service"/>
+                <element inactive_on_update="false" label="Brake Service" sequence="2" value="brake_service"/>
+                <element inactive_on_update="false" label="Emergency Repair" sequence="6" value="emergency_repair"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Description" mandatory="true" max_length="4000" name="description" type="string"/>
+        <element label="Odometer at Maintenance (KM)" mandatory="true" max_length="40" name="odometer" type="integer"/>
+        <element label="Next Service KM" max_length="40" name="next_service_km" type="integer"/>
+        <index name="index">
+            <element name="vehicle"/>
+        </index>
+    </element>
+</database>

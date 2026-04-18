@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Full access to all vehicle management features including CRUD operations, reports, and system administration</description>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>xSZZIlK8QJFBwQf1LRZo24Q83sBlzqtshG6xnLKExsA=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1837815_fleet_ve.fleet_admin</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>fleet_admin</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-03-13 00:17:24</sys_created_on>
+        <sys_id>f44a3f484da94e7a8d7aaec4848bbfd6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1837815_fleet_ve.fleet_admin</sys_name>
+        <sys_package display_value="Fleet Vehicl" source="x_1837815_fleet_ve">e94921d2836f32100f31c670ceaad327</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Fleet Vehicl">e94921d2836f32100f31c670ceaad327</sys_scope>
+        <sys_update_name>sys_user_role_f44a3f484da94e7a8d7aaec4848bbfd6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-03-13 00:17:24</sys_updated_on>
+    </sys_user_role>
+</record_update>

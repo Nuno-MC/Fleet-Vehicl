@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>View-only access to cost reports, financial analysis, and vehicle expenditure data</description>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>XHX/U6Q4Gv/ghR4aDLM+ncGPWuDAaXDRyi5Ye6zgbFw=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1837815_fleet_ve.fleet_finance</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>fleet_finance</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-03-13 00:17:24</sys_created_on>
+        <sys_id>c3acbee3bc6b4a68ab096d49ca820b93</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1837815_fleet_ve.fleet_finance</sys_name>
+        <sys_package display_value="Fleet Vehicl" source="x_1837815_fleet_ve">e94921d2836f32100f31c670ceaad327</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Fleet Vehicl">e94921d2836f32100f31c670ceaad327</sys_scope>
+        <sys_update_name>sys_user_role_c3acbee3bc6b4a68ab096d49ca820b93</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-03-13 00:17:24</sys_updated_on>
+    </sys_user_role>
+</record_update>

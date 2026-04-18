@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="ae9bed1a836f32100f31c670ceaad330" label="Vehicle" max_length="40" name="x_1837815_fleet_ve_vehicle" type="collection">
+        <element choice="3" default="active" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Inactive" sequence="1" value="inactive"/>
+                <element inactive_on_update="false" label="In Maintenance" sequence="2" value="maintenance"/>
+                <element inactive_on_update="false" label="Sold" sequence="3" value="sold"/>
+                <element inactive_on_update="false" label="Active" sequence="0" value="active"/>
+            </choice>
+        </element>
+        <element label="Current Odometer (KM)" mandatory="true" max_length="40" name="odometer" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Model" mandatory="true" max_length="50" name="model" type="string"/>
+        <element choice="1" label="Fuel Type" mandatory="true" max_length="40" name="fuel_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Diesel" sequence="1" value="diesel"/>
+                <element inactive_on_update="false" label="CNG" sequence="5" value="cng"/>
+                <element inactive_on_update="false" label="Electric" sequence="2" value="electric"/>
+                <element inactive_on_update="false" label="Hybrid" sequence="3" value="hybrid"/>
+                <element inactive_on_update="false" label="Gasoline" sequence="0" value="gasoline"/>
+                <element inactive_on_update="false" label="LPG" sequence="4" value="lpg"/>
+            </choice>
+        </element>
+        <element label="Year" mandatory="true" max_length="40" name="year" type="integer"/>
+        <element label="Tank Capacity (Liters)" mandatory="true" max_length="20" name="tank_capacity" type="decimal"/>
+        <element attributes="encode_utf8=false" label="Owner" mandatory="true" max_length="32" name="owner" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="License Plate" mandatory="true" max_length="20" name="license_plate" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Purchase Date" mandatory="true" max_length="40" name="purchase_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="Notes" max_length="4000" name="notes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Manufacturer" mandatory="true" max_length="50" name="brand" type="string"/>
+        <element choice="1" label="Category" mandatory="true" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Truck" sequence="2" value="truck"/>
+                <element inactive_on_update="false" label="Van" sequence="3" value="van"/>
+                <element inactive_on_update="false" label="Car" sequence="0" value="car"/>
+                <element inactive_on_update="false" label="SUV" sequence="4" value="suv"/>
+                <element inactive_on_update="false" label="Motorcycle" sequence="1" value="motorcycle"/>
+                <element inactive_on_update="false" label="Bus" sequence="5" value="bus"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" display="true" label="Vehicle Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="VIN" max_length="17" name="vin" type="string"/>
+        <element label="Purchase Price" mandatory="true" max_length="20" name="purchase_price" type="decimal"/>
+        <element label="Current Estimated Value" max_length="20" name="current_value" type="decimal"/>
+        <index name="index">
+            <element name="owner"/>
+        </index>
+    </element>
+</database>

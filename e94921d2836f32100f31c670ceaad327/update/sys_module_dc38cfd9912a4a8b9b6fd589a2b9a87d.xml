@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideRecord } from '@servicenow/glide'
+
+/**
+ * Calculate fuel consumption and update related fields
+ * @param {GlideRecord} current - Current fuel log record
+ * @param {GlideRecord} previous - Previous fuel log record (for updates)
+ */
+export function calculateFuelConsumption(current, previous) {
+    try {
+        // Calculate total cost: liters × price per liter
+        const liters = parseFloat(current.getValue('liters') || '0')
+        const pricePerLiter = parseFloat(current.getValue('price_per_liter') || '0')
+        const totalCost = liters * pricePerLiter
+        
+        current.setValue('total_cost', totalCost.toString())
+        
+        // Calculate consumption (L/100km) if we have enough data
+        const vehicleId = current.getValue('vehicle')
+        const currentOdometer = parseInt(current.getValue('odometer') || '0')
+        
+        if (vehicleId && currentOdometer > 0) {
+            // Find previous fuel log for this vehicle
+            const previousLog = new GlideRecord('x_1837815_fleet_ve_fuel_log')
+            previousLog.addQuery('vehicle', vehicleId)
+            previousLog.addQuery('odometer', '<', currentOdometer)
+            previousLog.orderByDesc('odometer')
+            previousLog.setLimit(1)
+            previousLog.query()
+            
+            if (previousLog.next()) {
+                const previousOdometer = parseInt(previousLog.getValue('odometer'))
+                const distanceTraveled = currentOdometer - previousOdometer
+                
+                if (distanceTraveled > 0) {
+                    // L/100km = (liters / distance) * 100
+                    const consumption = (liters / distanceTraveled) * 100
+                    current.setValue('consumption', consumption.toFixed(2))
+                    current.setValue('distance_traveled', distanceTraveled.toString())
+                }
+            }
+            
+            // Update vehicle's current odometer
+            const vehicle = new GlideRecord('x_1837815_fleet_ve_vehicle')
+            if (vehicle.get(vehicleId)) {
+                const vehicleOdometer = parseInt(vehicle.getValue('odometer') || '0')
+                if (currentOdometer > vehicleOdometer) {
+                    vehicle.setValue('odometer', currentOdometer.toString())
+                    vehicle.update()
+                }
+            }
+        }
+        
+        gs.addInfoMessage(`Fuel log updated. Total cost: ${totalCost.toFixed(2)}`)
+        
+    } catch (error) {
+        gs.addErrorMessage('Error calculating fuel consumption: ' + error.message)
+    }
+}
+
+/**
+ * Update vehicle odometer when maintenance is recorded
+ * @param {GlideRecord} current - Current maintenance record
+ */
+export function updateVehicleOdometer(current) {
+    try {
+        const vehicleId = current.getValue('vehicle')
+        const maintenanceOdometer = parseInt(current.getValue('odometer') || '0')
+        
+        if (vehicleId && maintenanceOdometer > 0) {
+            const vehicle = new GlideRecord('x_1837815_fleet_ve_vehicle')
+            if (vehicle.get(vehicleId)) {
+                const currentVehicleOdometer = parseInt(vehicle.getValue('odometer') || '0')
+                
+                if (maintenanceOdometer > currentVehicleOdometer) {
+                    vehicle.setValue('odometer', maintenanceOdometer.toString())
+                    vehicle.update()
+                    gs.addInfoMessage(`Vehicle odometer updated to ${maintenanceOdometer} km`)
+                }
+            }
+        }
+    } catch (error) {
+        gs.addErrorMessage('Error updating vehicle odometer: ' + error.message)
+    }
+}
+
+/**
+ * Calculate vehicle's average fuel consumption
+ * @param {string} vehicleId - Vehicle sys_id
+ * @returns {number} Average consumption in L/100km
+ */
+export function calculateAverageConsumption(vehicleId) {
+    try {
+        const fuelLogs = new GlideRecord('x_1837815_fleet_ve_fuel_log')
+        fuelLogs.addQuery('vehicle', vehicleId)
+        fuelLogs.addQuery('consumption', '!=', '')
+        fuelLogs.query()
+        
+        let totalConsumption = 0
+        let count = 0
+        
+        while (fuelLogs.next()) {
+            const consumption = parseFloat(fuelLogs.getValue('consumption'))
+            if (consumption > 0) {
+                totalConsumption += consumption
+                count++
+            }
+        }
+        
+        return count > 0 ? totalConsumption / count : 0
+    } catch (error) {
+        gs.addErrorMessage('Error calculating average consumption: ' + error.message)
+        return 0
+    }
+}
+
+/**
+ * Calculate total costs for a vehicle
+ * @param {string} vehicleId - Vehicle sys_id
+ * @returns {object} Object with fuel costs and maintenance costs
+ */
+export function calculateVehicleCosts(vehicleId) {
+    try {
+        let fuelCosts = 0
+        let maintenanceCosts = 0
+        
+        // Calculate fuel costs
+        const fuelLogs = new GlideRecord('x_1837815_fleet_ve_fuel_log')
+        fuelLogs.addQuery('vehicle', vehicleId)
+        fuelLogs.query()
+        
+        while (fuelLogs.next()) {
+            const cost = parseFloat(fuelLogs.getValue('total_cost') || '0')
+            fuelCosts += cost
+        }
+        
+        // Calculate maintenance costs
+        const maintenanceRecords = new GlideRecord('x_1837815_fleet_ve_maintenance')
+        maintenanceRecords.addQuery('vehicle', vehicleId)
+        maintenanceRecords.query()
+        
+        while (maintenanceRecords.next()) {
+            const cost = parseFloat(maintenanceRecords.getValue('cost') || '0')
+            maintenanceCosts += cost
+        }
+        
+        return {
+            fuelCosts: fuelCosts,
+            maintenanceCosts: maintenanceCosts,
+            totalCosts: fuelCosts + maintenanceCosts
+        }
+    } catch (error) {
+        gs.addErrorMessage('Error calculating vehicle costs: ' + error.message)
+        return { fuelCosts: 0, maintenanceCosts: 0, totalCosts: 0 }
+    }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1837815_fleet_ve/x-1837815-fleet-vehicl/1.0.0/src/server/vehicle-calculations.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-03-13 00:17:23</sys_created_on>
+        <sys_id>dc38cfd9912a4a8b9b6fd589a2b9a87d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1837815_fleet_ve/x-1837815-fleet-vehicl/1.0.0/src/server/vehicle-calculations.js</sys_name>
+        <sys_package display_value="Fleet Vehicl" source="x_1837815_fleet_ve">e94921d2836f32100f31c670ceaad327</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Fleet Vehicl">e94921d2836f32100f31c670ceaad327</sys_scope>
+        <sys_update_name>sys_module_dc38cfd9912a4a8b9b6fd589a2b9a87d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-03-13 00:17:23</sys_updated_on>
+    </sys_module>
+</record_update>

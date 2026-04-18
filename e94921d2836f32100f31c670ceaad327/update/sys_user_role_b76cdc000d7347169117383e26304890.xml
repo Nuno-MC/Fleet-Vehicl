@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Create and update own fuel logs and maintenance records, view assigned vehicles</description>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>lcsBfnhtpXTxCe9qOj7aBNy55gXtoQ8g/PlJC/kN97I=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1837815_fleet_ve.fleet_driver</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>fleet_driver</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-03-13 00:17:24</sys_created_on>
+        <sys_id>b76cdc000d7347169117383e26304890</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1837815_fleet_ve.fleet_driver</sys_name>
+        <sys_package display_value="Fleet Vehicl" source="x_1837815_fleet_ve">e94921d2836f32100f31c670ceaad327</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Fleet Vehicl">e94921d2836f32100f31c670ceaad327</sys_scope>
+        <sys_update_name>sys_user_role_b76cdc000d7347169117383e26304890</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-03-13 00:17:24</sys_updated_on>
+    </sys_user_role>
+</record_update>
